@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="পাইটু ৪২০ (Paitu 420) - অফিশিয়াল পার্সোনাল ওয়েবসাইট ও অনলাইন শপ। ডোমেইন: paitu420.com.bd এবং paitu420.info.bd।">
+    <title>পাইটু ৪২০ | অফিশিয়াল ওয়েবসাইট, ব্লগ ও অনলাইন শপ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* থিম ভেরিয়েবলসমূহ */
+        :root, [data-theme="dark"] {
+            --bg-main: #090d16;
+            --bg-sec: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.78);
+            --glass-border: rgba(255, 255, 255, 0.09);
+            --primary: #38bdf8;
+            --accent: #f43f5e;
+            --success: #10b981;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --header-bg: rgba(9, 13, 22, 0.88);
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+        [data-theme="light"] {
+            --bg-main: #f8fafc;
+            --bg-sec: #eef2f6;
+            --card-bg: rgba(255, 255, 255, 0.92);
+            --glass-border: rgba(15, 23, 42, 0.12);
+            --primary: #0284c7;
+            --accent: #e11d48;
+            --success: #059669;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --header-bg: rgba(248, 250, 252, 0.9);
+            --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+        }
+        [data-theme="royal"] {
+            --bg-main: #120924;
+            --bg-sec: #1b0e36;
+            --card-bg: rgba(42, 22, 82, 0.78);
+            --glass-border: rgba(245, 158, 11, 0.22);
+            --primary: #f59e0b;
+            --accent: #ec4899;
+            --success: #34d399;
+            --text-main: #fdf4ff;
+            --text-muted: #c4b5fd;
+            --header-bg: rgba(18, 9, 36, 0.9);
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.7;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        /* নেভিগেশন বার */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 6%;
+            background: var(--header-bg);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        nav {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.25s;
+            opacity: 0.88;
+        }
+        nav a:hover {
+            color: var(--primary);
+            opacity: 1;
+        }
+
+        /* কন্ট্রোল টুলবার */
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        select.control-select {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+        }
+        .btn-login, .btn-customizer {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-customizer {
+            background: var(--card-bg);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+        .btn-login:hover, .btn-customizer:hover {
+            transform: translateY(-2px);
+        }
+
+        /* হিরো সেকশন */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 80vh;
+            padding: 60px 20px;
+            background: radial-gradient(circle at top center, rgba(56, 189, 248, 0.14) 0%, transparent 70%);
+        }
+        .domain-pills {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        .pill {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+        }
+        .hero h1 {
+            font-size: clamp(2.1rem, 5vw, 3.7rem);
+            font-weight: 700;
+            margin-bottom: 18px;
+            line-height: 1.25;
+            max-width: 860px;
+        }
+        .hero h1 span {
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            max-width: 720px;
+            font-size: 1.12rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            padding: 12px 26px;
+            border-radius: 10px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+        .btn-secondary {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* সেকশন ও কার্ড ডিজাইন */
+        .section {
+            padding: 70px 6%;
+        }
+        .section-alt {
+            background-color: var(--bg-sec);
+        }
+        .section-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 45px;
+        }
+        .section-header h2 {
+            font-size: 2.1rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .section-header p {
+            color: var(--text-muted);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 26px;
+        }
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        .tag {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+        .drive-img-box {
+            width: 100%;
+            height: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+            border: 1px solid var(--glass-border);
+            background: rgba(0,0,0,0.2);
+        }
+        .drive-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .price-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        .price {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+        .old-price {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+        .btn-order {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* পেমেন্ট মেথড কার্ড ডিজাইন */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+        .pay-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 22px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .pay-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+        .bkash { background: #e2136e; }
+        .nagad { background: #f6921e; }
+        .rocket { background: #8c3494; }
+        .bank { background: #0284c7; }
+        .crypto { background: #f59e0b; color: #000; }
+
+        .copy-box {
+            background: var(--bg-main);
+            border: 1px dashed var(--primary);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin: 10px 0;
+            word-break: break-all;
+            cursor: pointer;
+        }
+        .copy-hint {
+            font-size: 0.8rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* লাইভ কাস্টমাইজার সাইড ড্রয়ার / প্যানেল */
+        .customizer-drawer {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 360px;
+            max-width: 92vw;
+            height: 100vh;
+            background: var(--bg-sec);
+            border-left: 1px solid var(--primary);
+            z-index: 3000;
+            padding: 25px;
+            overflow-y: auto;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.6);
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-size: 0.92rem;
+        }
+
+        /* ডেভেলপার ও সোশ্যাল লিংক বাটন */
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .social-btn {
+            background: var(--bg-main);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            padding: 8px 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+        .social-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* মডাল (লগইন ও অর্ডার পেমেন্ট) */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 2500;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-box {
+            background: var(--bg-sec);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: var(--shadow);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .close-modal {
+            position: absolute;
+            top: 14px;
+            right: 18px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            background: var(--bg-sec);
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- নেভিগেশন বার -->
+    <header>
+        <a href="#home" class="logo" id="site-logo-text">পাইটু <span>৪২০</span></a>
+        <nav>
+            <a href="#home" data-i18n="nav_home">হোম</a>
+            <a href="#posts" data-i18n="nav_posts">ব্যক্তিগত পোস্ট</a>
+            <a href="#shop" data-i18n="nav_shop">প্রোডাক্ট শপ</a>
+            <a href="#payment" data-i18n="nav_pay">পেমেন্ট মেথড</a>
+            <a href="#contact" data-i18n="nav_contact">যোগাযোগ</a>
+        </nav>
+
+        <div class="controls">
+            <!-- ৬টি আন্তর্জাতিক ভাষা -->
+            <select id="lang-switcher" class="control-select" onchange="changeLanguage(this.value)">
+                <option value="bn">🇧🇩 বাংলা</option>
+                <option value="en">🇺🇸 English</option>
+                <option value="hi">🇮🇳 हिन्दी</option>
+                <option value="id">🇮🇩 Indonesia</option>
+                <option value="ar">🇸🇦 العربية</option>
+                <option value="es">🇪🇸 Español</option>
+            </select>
+
+            <!-- থিম পরিবর্তন -->
+            <select id="theme-switcher" class="control-select" onchange="changeTheme(this.value)">
+                <option value="dark">🌙 ডার্ক</option>
+                <option value="light">☀️ লাইট</option>
+                <option value="royal">👑 রয়্যাল</option>
+            </select>
+
+            <!-- লাইভ কাস্টমাইজ বাটন -->
+            <button class="btn-customizer" onclick="toggleCustomizer()">⚙️ কাস্টমাইজ</button>
+
+            <!-- ইউজার লগইন বাটন -->
+            <button id="auth-btn" class="btn-login" onclick="openLoginModal()">🔐 লগইন</button>
+        </div>
+    </header>
+
+    <!-- হিরো / ইন্ট্রো সেকশন -->
+    <section class="hero" id="home">
+        <div class="domain-pills">
+            <span class="pill">🌐 https://www.paitu420.com.bd</span>
+            <span class="pill">🌐 https://www.paitu420.info.bd</span>
+        </div>
+        <h1 id="hero-heading" data-i18n="hero_title">স্বাগতম <span>পাইটু ৪২০</span>-এর অফিশিয়াল ডিজিটাল প্ল্যাটফর্মে</h1>
+        <p id="hero-subtext" data-i18n="hero_desc">এটি আমার ব্যক্তিগত ওয়েবসাইট ও অনলাইন স্টোর। এখানে আপনি আমার ব্যক্তিগত লেখালেখি পড়তে পারবেন, লগইন করে যুক্ত থাকতে পারবেন এবং বিকাশ, নগদ, রকেট, ব্যাংক বা ক্রিপ্টোকারেন্সির মাধ্যমে সহজেই পেমেন্ট করে প্রোডাক্ট অর্ডার করতে পারবেন।</p>
+        <div class="btn-group">
+            <a href="#shop" class="btn btn-primary" data-i18n="btn_shop">🛒 প্রোডাক্ট শপ</a>
+            <a href="#payment" class="btn btn-secondary" data-i18n="btn_pay">💳 পেমেন্ট তথ্য</a>
+            <a href="#posts" class="btn btn-secondary" data-i18n="btn_posts">✍️ আমার পোস্ট</a>
+        </div>
+    </section>
+
+    <!-- ব্যক্তিগত পোস্ট সেকশন -->
+    <section class="section" id="posts">
+        <div class="section-header">
+            <h2 data-i18n="sec_posts_title">ব্যক্তিগত পোস্ট ও আপডেট</h2>
+            <p data-i18n="sec_posts_sub">আমার দৈনন্দিন অভিজ্ঞতা, ব্লগ এবং গুরুত্বপূর্ণ ঘোষণা</p>
+        </div>
+        <div class="grid" id="posts-container">
+            <article class="card">
+                <div>
+                    <div class="drive-img-box">
+                        <img src="https://drive.google.com/uc?export=view&id=আপনার_ড্রাইভ_ফাইল_ID_১" alt="পোস্টের ছবি" onerror="this.src='https://placehold.co/600x400/1e293b/38bdf8?text=Paitu+420+Official+Post'">
+                    </div>
+                    <span class="tag">অফিশিয়াল</span>
+                    <h3>পাইটু ৪২০ ওয়েবসাইটের নতুন যাত্রা শুরু!</h3>
+                    <p>আমাদের অফিশিয়াল ডোমেইন paitu420.com.bd এবং paitu420.info.bd এখন সবার জন্য উন্মুক্ত। এখন থেকে দেশ ও বিদেশের যেকোনো প্রান্ত থেকে পছন্দের ভাষায় আমাদের সাইট ভিজিট এবং লেনদেন করতে পারবেন।</p>
+                </div>
+                <a href="#contact" style="color: var(--primary); text-decoration: none; font-weight: 600;">যোগাযোগ করুন →</a>
+            </article>
+
+            <article class="card">
+                <div>
+                    <div class="drive-img-box">
+                        <img src="https://drive.google.com/uc?export=view&id=আপনার_ড্রাইভ_ফাইল_ID_২" alt="পোস্টের ছবি" onerror="this.src='https://placehold.co/600x400/1e293b/f43f5e?text=Paitu+420+Store+Update'">
+                    </div>
+                    <span class="tag">অনলাইন শপ</span>
+                    <h3>সহজ পেমেন্ট ও দ্রুত ডেলিভারি সুবিধা</h3>
+                    <p>কাস্টমারদের সুবিধার্থে এখন বাংলাদেশি টাকায় বিকাশ, নগদ, রকেট, ব্যাংক ট্রান্সফার এবং আন্তর্জাতিক ক্রেতাদের জন্য ক্রিপ্টোকারেন্সি পেমেন্ট চালু করা হয়েছে।</p>
+                </div>
+                <a href="#payment" style="color: var(--primary); text-decoration: none; font-weight: 600;">পেমেন্ট মেথড দেখুন →</a>
+            </article>
+        </div>
+    </section>
+
+    <!-- প্রোডাক্ট শপ সেকশন -->
+    <section class="section section-alt" id="shop">
+        <div class="section-header">
+            <h2 data-i18n="sec_shop_title">আমাদের স্পেশাল প্রোডাক্ট শপ</h2>
+            <p data-i18n="sec_shop_sub">পছন্দের প্রোডাক্টটি বেছে নিন এবং পছন্দের পেমেন্ট মেথডে অর্ডার সম্পন্ন করুন</p>
+        </div>
+        <div class="grid" id="products-container">
+            <!-- প্রোডাক্ট ১ -->
+            <div class="card">
+                <div>
+                    <div class="drive-img-box">
+                        <img src="https://drive.google.com/uc?export=view&id=প্রোডাক্ট_১_ড্রাইভ_ID" alt="প্রোডাক্ট ১" onerror="this.src='https://placehold.co/600x400/0f172a/4ade80?text=Product+1+(Drive+Photo)'">
+                    </div>
+                    <span class="tag" style="color: var(--success);">ইন স্টক</span>
+                    <h3>প্রিমিয়াম স্মার্ট গ্যাজেট প্যাক</h3>
+                    <p>আধুনিক ডিজাইন ও দীর্ঘস্থায়ী পারফরম্যান্সের নিশ্চয়তা। সারা দেশে হোম ডেলিভারি সুবিধা।</p>
+                </div>
+                <div>
+                    <div class="price-row">
+                        <span class="price">৳ ১,২৫০ টাকা</span>
+                        <span class="old-price">৳ ১,৬০০</span>
+                    </div>
+                    <button class="btn btn-order" onclick="openOrderModal('প্রিমিয়াম স্মার্ট গ্যাজেট প্যাক', '৳ ১,২৫০ টাকা')">🛒 অর্ডার ও পেমেন্ট করুন</button>
+                </div>
+            </div>
+
+            <!-- প্রোডাক্ট ২ -->
+            <div class="card">
+                <div>
+                    <div class="drive-img-box">
+                        <img src="https://drive.google.com/uc?export=view&id=প্রোডাক্ট_২_ড্রাইভ_ID" alt="প্রোডাক্ট ২" onerror="this.src='https://placehold.co/600x400/0f172a/38bdf8?text=Product+2+(Drive+Photo)'">
+                    </div>
+                    <span class="tag" style="color: var(--success);">বেস্ট সেলার</span>
+                    <h3>এক্সক্লুসিভ লাইফস্টাইল কালেকশন</h3>
+                    <p>প্রিমিয়াম কোয়ালিটি এবং আকর্ষণীয় ডিজাইন। নিজের ব্যবহার বা উপহারের জন্য সেরা।</p>
+                </div>
+                <div>
+                    <div class="price-row">
+                        <span class="price">৳ ৮৫০ টাকা</span>
+                        <span class="old-price">৳ ১,১০০</span>
+                    </div>
+                    <button class="btn btn-order" onclick="openOrderModal('এক্সক্লুসিভ লাইফস্টাইল কালেকশন', '৳ ৮৫০ টাকা')">🛒 অর্ডার ও পেমেন্ট করুন</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- পেমেন্ট মেথড সেকশন (বিকাশ, নগদ, রকেট, ব্যাংক, ক্রিপ্টো) -->
+    <section class="section" id="payment">
+        <div class="section-header">
+            <h2 data-i18n="sec_pay_title">পেমেন্ট মেথডসমূহ (BDT & Crypto)</h2>
+            <p>বাংলাদেশি টাকায় (BDT) মোবাইল ব্যাংকিং, ব্যাংক একাউন্ট অথবা ক্রিপ্টোকারেন্সিতে সহজেই লেনদেন করুন (নম্বরে ক্লিক করলেই কপি হবে)</p>
+        </div>
+        <div class="payment-grid">
+            <!-- বিকাশ -->
+            <div class="pay-card">
+                <span class="pay-badge bkash">bKash (বিকাশ)</span>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">পার্সোনাল / সেন্ড মানি (BDT)</p>
+                <div class="copy-box" id="pay-bkash" onclick="copyText('pay-bkash')">+8801613666236</div>
+                <span class="copy-hint" onclick="copyText('pay-bkash')">📋 নম্বর কপি করুন</span>
+            </div>
+
+            <!-- নগদ -->
+            <div class="pay-card">
+                <span class="pay-badge nagad">Nagad (নগদ)</span>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">পার্সোনাল / সেন্ড মানি (BDT)</p>
+                <div class="copy-box" id="pay-nagad" onclick="copyText('pay-nagad')">+8801613666236</div>
+                <span class="copy-hint" onclick="copyText('pay-nagad')">📋 নম্বর কপি করুন</span>
+            </div>
+
+            <!-- রকেট -->
+            <div class="pay-card">
+                <span class="pay-badge rocket">Rocket (রকেট)</span>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">ডাচ-বাংলা মোবাইল ব্যাংকিং (BDT)</p>
+                <div class="copy-box" id="pay-rocket" onclick="copyText('pay-rocket')">+8801613666236</div>
+                <span class="copy-hint" onclick="copyText('pay-rocket')">📋 নম্বর কপি করুন</span>
+            </div>
+
+            <!-- ব্যাংক একাউন্ট -->
+            <div class="pay-card">
+                <span class="pay-badge bank">Bank Account (ব্যাংক)</span>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">সিটি ব্যাংক / ইসলামী ব্যাংক / DBBL</p>
+                <div class="copy-box" id="pay-bank" onclick="copyText('pay-bank')">A/C: আপনার_ব্যাংক_একাউন্ট_নম্বর</div>
+                <span class="copy-hint" onclick="copyText('pay-bank')">📋 একাউন্ট কপি করুন</span>
+            </div>
+
+            <!-- ক্রিপ্টোকারেন্সি -->
+            <div class="pay-card">
+                <span class="pay-badge crypto">Crypto (USDT / Binance)</span>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">TRC20 / BEP20 / Binance Pay ID</p>
+                <div class="copy-box" id="pay-crypto" onclick="copyText('pay-crypto')">আপনার_USDT_ওয়ালেট_বা_Binance_ID</div>
+                <span class="copy-hint" onclick="copyText('pay-crypto')">📋 ওয়ালেট কপি করুন</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- যোগাযোগ ও ডেভেলপার পরিচিতি সেকশন -->
+    <section class="section section-alt" id="contact">
+        <div class="section-header">
+            <h2 data-i18n="sec_contact_title">যোগাযোগ ও ডেভেলপার তথ্য</h2>
+            <p>যেকোনো প্রয়োজনে, অর্ডারে বা ওয়েবসাইট সংক্রান্ত তথ্যে সরাসরি যোগাযোগ করুন</p>
+        </div>
+        <div class="grid" style="text-align: center;">
+            <!-- ওয়েবসাইট মালিকের যোগাযোগ -->
+            <div class="card">
+                <h4>🌐 পাইটু ৪২০ অফিশিয়াল যোগাযোগ</h4>
+                <p style="margin-top: 10px;">
+                    <strong>ওয়েবসাইট:</strong> https://www.paitu420.com.bd<br>
+                    <strong>বিকল্প ডোমেইন:</strong> https://www.paitu420.info.bd<br>
+                    <strong>ফোন ও হোয়াটসঅ্যাপ:</strong> +8801613666236<br>
+                    <strong>অফিশিয়াল ইমেইল:</strong> pitu420@gmail.com
+                </p>
+                <a href="https://wa.me/8801613666236" target="_blank" class="btn btn-order" style="margin-top: 12px;">💬 সরাসরি হোয়াটসঅ্যাপে মেসেজ দিন</a>
+            </div>
+
+            <!-- ডেভেলপার পরিচিতি ও সোশ্যাল মিডিয়া -->
+            <div class="card">
+                <h4>💻 ডেভেলপার পরিচিতি ও সোশ্যাল মিডিয়া</h4>
+                <p style="margin-top: 10px;">
+                    <strong>Developer Name:</strong> Âpöřä Šähîd<br>
+                    <strong>Developer Email:</strong> mdlake401@gmail.com<br>
+                    <strong>TikTok:</strong> @aporasahidxtar
+                </p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1A5WC99ex5/" target="_blank" class="social-btn">📘 Facebook / Messenger</a>
+                    <a href="https://www.instagram.com/apora_sahid401?fqnt=N203YXBwemZobmlv" target="_blank" class="social-btn">📸 Instagram 1</a>
+                    <a href="https://www.instagram.com/aporasahidxtr?evlk=MTJ3M2tobWxwNWRmZg==" target="_blank" class="social-btn">📸 Instagram 2</a>
+                    <a href="https://www.tiktok.com/@aporasahidxtar" target="_blank" class="social-btn">🎵 TikTok</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ফুটার -->
+    <footer>
+        <p>© ২০২৬ <strong>পাইটু ৪২০ (Paitu 420)</strong> | <a href="https://www.paitu420.com.bd">www.paitu420.com.bd</a> & <a href="https://www.paitu420.info.bd">www.paitu420.info.bd</a></p>
+        <p style="margin-top: 6px; font-size: 0.85rem;">Designed & Developed by <strong>Âpöřä Šähîd</strong> • Contact: <a href="mailto:mdlake401@gmail.com">mdlake401@gmail.com</a></p>
+    </footer>
+
+    <!-- লাইভ ওয়েবসাইট কাস্টমাইজার প্যানেল (যে কোনো সময় সাইট এডিট করার টুল) -->
+    <div class="customizer-drawer" id="customizer-drawer">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">
+            <h3 style="color: var(--primary);">⚙️ ওয়েবসাইট কাস্টমাইজার</h3>
+            <span style="font-size: 24px; cursor: pointer;" onclick="toggleCustomizer()">&times;</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">এখান থেকে আপনি যেকোনো সময় ওয়েবসাইটের লেখা, পেমেন্ট নম্বর, নতুন পোস্ট বা প্রোডাক্ট যোগ ও পরিবর্তন করতে পারবেন।</p>
+
+        <!-- ১. শিরোনাম ও থিম কালার পরিবর্তন -->
+        <div class="form-group">
+            <label>ওয়েবসাইটের মূল শিরোনাম (Hero Title)</label>
+            <input type="text" id="cust-hero-title" placeholder="নতুন শিরোনাম লিখুন...">
+        </div>
+        <div class="form-group">
+            <label>প্রাইমারি কালার পরিবর্তন করুন</label>
+            <input type="color" id="cust-primary-color" value="#38bdf8" style="height: 40px; cursor: pointer;">
+        </div>
+        <button class="btn btn-primary" style="width: 100%; justify-content: center; margin-bottom: 20px;" onclick="saveSiteSettings()">💾 ডিজাইন সেভ করুন</button>
+
+        <hr style="border-color: var(--glass-border); margin-bottom: 18px;">
+
+        <!-- ২. পেমেন্ট নম্বর আপডেট -->
+        <h4 style="margin-bottom: 10px; color: var(--success);">💳 পেমেন্ট একাউন্ট আপডেট</h4>
+        <div class="form-group">
+            <label>বিকাশ / নগদ / রকেট নম্বর</label>
+            <input type="text" id="cust-mfs" value="+8801613666236">
+        </div>
+        <div class="form-group">
+            <label>ব্যাংক একাউন্ট তথ্য</label>
+            <input type="text" id="cust-bank" placeholder="ব্যাংকের নাম ও একাউন্ট নম্বর">
+        </div>
+        <div class="form-group">
+            <label>ক্রিপ্টো ওয়ালেট / Binance ID</label>
+            <input type="text" id="cust-crypto" placeholder="USDT TRC20 / Binance Pay ID">
+        </div>
+        <button class="btn btn-order" style="margin-bottom: 20px;" onclick="updatePayments()">✅ পেমেন্ট তথ্য আপডেট করুন</button>
+
+        <hr style="border-color: var(--glass-border); margin-bottom: 18px;">
+
+        <!-- ৩. নতুন পোস্ট বা প্রোডাক্ট যোগ -->
+        <h4 style="margin-bottom: 10px; color: var(--primary);">➕ নতুন পোস্ট বা প্রোডাক্ট যোগ</h4>
+        <div class="form-group">
+            <label>কী যোগ করতে চান?</label>
+            <select id="cust-item-type">
+                <option value="post">ব্যক্তিগত পোস্ট (Blog)</option>
+                <option value="product">বিক্রির জন্য প্রোডাক্ট (Shop)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>শিরোনাম / প্রোডাক্টের নাম</label>
+            <input type="text" id="cust-item-title" placeholder="নাম লিখুন...">
+        </div>
+        <div class="form-group">
+            <label>দাম (শুধু প্রোডাক্টের জন্য, যেমন: ৳ ৫০০ টাকা)</label>
+            <input type="text" id="cust-item-price" placeholder="৳ ৫০০ টাকা">
+        </div>
+        <div class="form-group">
+            <label>Google Drive ছবির File ID</label>
+            <input type="text" id="cust-item-drive" placeholder="ড্রাইভ লিংকের ID দিন...">
+        </div>
+        <div class="form-group">
+            <label>বিস্তারিত বিবরণ (Description)</label>
+            <textarea id="cust-item-desc" rows="3" placeholder="বিস্তারিত লিখুন..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="addCustomContent()">✨ ওয়েবসাইটে যুক্ত করুন</button>
+    </div>
+
+    <!-- অর্ডার ও পেমেন্ট কনফার্মেশন মডাল -->
+    <div class="modal-overlay" id="order-modal">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closeOrderModal()">&times;</span>
+            <h3 style="color: var(--primary); margin-bottom: 6px;">🛒 অর্ডার ও পেমেন্ট সম্পন্ন করুন</h3>
+            <p id="order-summary" style="font-weight: 600; color: var(--success); margin-bottom: 16px;"></p>
+
+            <div class="form-group">
+                <label>আপনার নাম</label>
+                <input type="text" id="ord-name" placeholder="আপনার পূর্ণ নাম">
+            </div>
+            <div class="form-group">
+                <label>আপনার ফোন নম্বর ও ঠিকানা</label>
+                <input type="text" id="ord-address" placeholder="ফোন নম্বর ও ডেলিভারি ঠিকানা">
+            </div>
+            <div class="form-group">
+                <label>পেমেন্ট মেথড নির্বাচন করুন</label>
+                <select id="ord-method">
+                    <option value="bKash (বিকাশ - BDT)">bKash (বিকাশ - +8801613666236)</option>
+                    <option value="Nagad (নগদ - BDT)">Nagad (নগদ - +8801613666236)</option>
+                    <option value="Rocket (রকেট - BDT)">Rocket (রকেট - +8801613666236)</option>
+                    <option value="Bank Account (ব্যাংক ট্রান্সফার)">Bank Account (ব্যাংক একাউন্ট)</option>
+                    <option value="Cryptocurrency (USDT / Binance)">Cryptocurrency (ক্রিপ্টোকারেন্সি)</option>
+                    <option value="Cash on Delivery">ক্যাশ অন ডেলিভারি</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>পেমেন্ট TrxID / রেফারেন্স নম্বর (যদি পেমেন্ট করে থাকেন)</label>
+                <input type="text" id="ord-trx" placeholder="ট্রানজেকশন আইডি বা শেষ ৪ ডিজিট">
+            </div>
+            <button class="btn btn-order" onclick="submitWhatsAppOrder()">✅ হোয়াটসঅ্যাপে অর্ডার পাঠান</button>
+        </div>
+    </div>
+
+    <!-- ইউজার লগইন মডাল -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closeLoginModal()">&times;</span>
+            <h3 style="margin-bottom: 8px; color: var(--primary);">পাইটু ৪২০ অ্যাকাউন্ট লগইন</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;">আপনার নাম ও ফোন/ইমেইল দিয়ে লগইন করুন</p>
+            <div class="form-group">
+                <label>আপনার নাম</label>
+                <input type="text" id="login-name" placeholder="আপনার নাম লিখুন">
+            </div>
+            <div class="form-group">
+                <label>ফোন নম্বর বা ইমেইল</label>
+                <input type="text" id="login-contact" placeholder="+8801XXXXXXXXX বা ইমেইল">
+            </div>
+            <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="handleLogin()">✅ লগইন করুন</button>
+        </div>
+    </div>
+
+    <!-- জাভাস্ক্রিপ্ট ইঞ্জিন -->
+    <script>
+        const OWNER_WHATSAPP = "8801613666236";
+        let selectedProduct = "";
+        let selectedPrice = "";
+
+        // ১. কপি ফাংশন (পেমেন্ট নম্বরের জন্য)
+        function copyText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text);
+            alert(`কপি হয়েছে: ${text}`);
+        }
+
+        // ২. অর্ডার মডাল ও হোয়াটসঅ্যাপ চেকআউট
+        function openOrderModal(prodName, prodPrice) {
+            selectedProduct = prodName;
+            selectedPrice = prodPrice;
+            document.getElementById('order-summary').innerText = `প্রোডাক্ট: ${prodName} | মূল্য: ${prodPrice}`;
+            const savedUser = localStorage.getItem('paitu_user');
+            if (savedUser) document.getElementById('ord-name').value = savedUser;
+            document.getElementById('order-modal').style.display = 'flex';
+        }
+        function closeOrderModal() {
+            document.getElementById('order-modal').style.display = 'none';
+        }
+        function submitWhatsAppOrder() {
+            const name = document.getElementById('ord-name').value.trim();
+            const address = document.getElementById('ord-address').value.trim();
+            const method = document.getElementById('ord-method').value;
+            const trx = document.getElementById('ord-trx').value.trim() || 'দেওয়া হয়নি';
+
+            if (!name || !address) {
+                alert('দয়া করে আপনার নাম এবং ঠিকানা লিখুন!');
+                return;
+            }
+
+            const msg = `আসসালামু আলাইকুম পাইটু ৪২০!
+নতুন অর্ডার তথ্য:
+• প্রোডাক্ট: ${selectedProduct}
+• মূল্য: ${selectedPrice}
+• ক্রেতার নাম: ${name}
+• ঠিকানা ও ফোন: ${address}
+• পেমেন্ট মেথড: ${method}
+• TrxID: ${trx}`;
+            window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+            closeOrderModal();
+        }
+
+        // ৩. লাইভ কাস্টমাইজার ফাংশনসমূহ
+        function toggleCustomizer() {
+            const drawer = document.getElementById('customizer-drawer');
+            drawer.style.display = (drawer.style.display === 'block') ? 'none' : 'block';
+        }
+        function saveSiteSettings() {
+            const newTitle = document.getElementById('cust-hero-title').value.trim();
+            const newColor = document.getElementById('cust-primary-color').value;
+            if (newTitle) {
+                document.getElementById('hero-heading').innerHTML = newTitle;
+                localStorage.setItem('paitu_custom_title', newTitle);
+            }
+            if (newColor) {
+                document.documentElement.style.setProperty('--primary', newColor);
+                localStorage.setItem('paitu_custom_color', newColor);
+            }
+            alert('ওয়েবসাইটের ডিজাইন ও শিরোনাম সেভ হয়েছে!');
+        }
+        function updatePayments() {
+            const mfs = document.getElementById('cust-mfs').value.trim();
+            const bank = document.getElementById('cust-bank').value.trim();
+            const crypto = document.getElementById('cust-crypto').value.trim();
+
+            if (mfs) {
+                document.getElementById('pay-bkash').innerText = mfs;
+                document.getElementById('pay-nagad').innerText = mfs;
+                document.getElementById('pay-rocket').innerText = mfs;
+                localStorage.setItem('paitu_mfs', mfs);
+            }
+            if (bank) {
+                document.getElementById('pay-bank').innerText = bank;
+                localStorage.setItem('paitu_bank', bank);
+            }
+            if (crypto) {
+                document.getElementById('pay-crypto').innerText = crypto;
+                localStorage.setItem('paitu_crypto', crypto);
+            }
+            alert('পেমেন্ট তথ্য সফলভাবে আপডেট হয়েছে!');
+        }
+        function addCustomContent() {
+            const type = document.getElementById('cust-item-type').value;
+            const title = document.getElementById('cust-item-title').value.trim();
+            const price = document.getElementById('cust-item-price').value.trim() || '৳ ৫০০ টাকা';
+            const driveId = document.getElementById('cust-item-drive').value.trim();
+            const desc = document.getElementById('cust-item-desc').value.trim();
+
+            if (!title || !desc) {
+                alert('শিরোনাম এবং বিবরণ অবশ্যই লিখতে হবে!');
+                return;
+            }
+
+            const imgTag = driveId 
+                ? `<div class="drive-img-box"><img src="https://drive.google.com/uc?export=view&id=${driveId}" alt="${title}"></div>` 
+                : '';
+
+            if (type === 'post') {
+                const container = document.getElementById('posts-container');
+                const article = document.createElement('article');
+                article.className = 'card';
+                article.innerHTML = `<div>${imgTag}<span class="tag">নতুন পোস্ট</span><h3>${title}</h3><p>${desc}</p></div><a href="#contact" style="color: var(--primary); text-decoration: none; font-weight: 600;">যোগাযোগ করুন →</a>`;
+                container.prepend(article);
+                alert('নতুন পোস্ট যুক্ত হয়েছে!');
+            } else {
+                const container = document.getElementById('products-container');
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<div>${imgTag}<span class="tag" style="color: var(--success);">নতুন প্রোডাক্ট</span><h3>${title}</h3><p>${desc}</p></div><div><div class="price-row"><span class="price">${price}</span></div><button class="btn btn-order" onclick="openOrderModal('${title}', '${price}')">🛒 অর্ডার ও পেমেন্ট করুন</button></div>`;
+                container.prepend(card);
+                alert('নতুন প্রোডাক্ট শপে যুক্ত হয়েছে!');
+            }
+            document.getElementById('cust-item-title').value = '';
+            document.getElementById('cust-item-desc').value = '';
+        }
+
+        // ৪. মাল্টি-ল্যাঙ্গুয়েজ ও থিম
+        const translations = {
+            bn: { nav_home: "হোম", nav_posts: "ব্যক্তিগত পোস্ট", nav_shop: "প্রোডাক্ট শপ", nav_pay: "পেমেন্ট মেথড", nav_contact: "যোগাযোগ", btn_shop: "🛒 প্রোডাক্ট শপ", btn_pay: "💳 পেমেন্ট তথ্য", btn_posts: "✍️ আমার পোস্ট", sec_posts_title: "ব্যক্তিগত পোস্ট ও আপডেট", sec_shop_title: "আমাদের স্পেশাল প্রোডাক্ট শপ", sec_pay_title: "পেমেন্ট মেথডসমূহ (BDT & Crypto)", sec_contact_title: "যোগাযোগ ও ডেভেলপার তথ্য" },
+            en: { nav_home: "Home", nav_posts: "Posts", nav_shop: "Shop", nav_pay: "Payment", nav_contact: "Contact", btn_shop: "🛒 Product Shop", btn_pay: "💳 Payment Info", btn_posts: "✍️ My Posts", sec_posts_title: "Personal Posts & Updates", sec_shop_title: "Special Product Shop", sec_pay_title: "Payment Methods (BDT & Crypto)", sec_contact_title: "Contact & Developer Info" },
+            hi: { nav_home: "होम", nav_posts: "पोस्ट", nav_shop: "शॉप", nav_pay: "पेमेंट", nav_contact: "संपर्क", btn_shop: "🛒 प्रोडक्ट शॉप", btn_pay: "💳 पेमेंट जानकारी", btn_posts: "✍️ मेरी पोस्ट", sec_posts_title: "व्यक्तिगत पोस्ट और अपडेट", sec_shop_title: "स्पेशल प्रोडक्ट शॉप", sec_pay_title: "पेमेंट मेथड (BDT & Crypto)", sec_contact_title: "संपर्क और डेवलपर जानकारी" },
+            id: { nav_home: "Beranda", nav_posts: "Postingan", nav_shop: "Toko", nav_pay: "Pembayaran", nav_contact: "Kontak", btn_shop: "🛒 Toko Produk", btn_pay: "💳 Info Pembayaran", btn_posts: "✍️ Postingan Saya", sec_posts_title: "Postingan & Pembaruan Pribadi", sec_shop_title: "Toko Produk Spesial", sec_pay_title: "Metode Pembayaran (BDT & Crypto)", sec_contact_title: "Kontak & Info Pengembang" },
+            ar: { nav_home: "الرئيسية", nav_posts: "المنشورات", nav_shop: "المتجر", nav_pay: "الدفع", nav_contact: "اتصل بنا", btn_shop: "🛒 المتجر", btn_pay: "💳 طرق الدفع", btn_posts: "✍️ منشوراتي", sec_posts_title: "المنشورات والتحديثات", sec_shop_title: "متجر المنتجات الخاصة", sec_pay_title: "طرق الدفع (BDT & Crypto)", sec_contact_title: "معلومات التواصل والمطور" },
+            es: { nav_home: "Inicio", nav_posts: "Publicaciones", nav_shop: "Tienda", nav_pay: "Pagos", nav_contact: "Contacto", btn_shop: "🛒 Tienda", btn_pay: "💳 Métodos de Pago", btn_posts: "✍️ Mis Publicaciones", sec_posts_title: "Publicaciones y Novedades", sec_shop_title: "Tienda de Productos", sec_pay_title: "Métodos de Pago (BDT & Crypto)", sec_contact_title: "Contacto y Desarrollador" }
+        };
+
+        function changeLanguage(lang) {
+            const dict = translations[lang] || translations.bn;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+            localStorage.setItem('paitu_lang', lang);
+        }
+        function changeTheme(themeName) {
+            document.documentElement.setAttribute('data-theme', themeName);
+            localStorage.setItem('paitu_theme', themeName);
+        }
+
+        // ৫. ইউজার লগইন
+        function openLoginModal() {
+            const savedUser = localStorage.getItem('paitu_user');
+            if (savedUser) {
+                if (confirm(`${savedUser} হিসেবে লগইন করা আছে। লগআউট করতে চান?`)) {
+                    localStorage.removeItem('paitu_user');
+                    updateAuthButton();
+                }
+            } else {
+                document.getElementById('login-modal').style.display = 'flex';
+            }
+        }
+        function closeLoginModal() {
+            document.getElementById('login-modal').style.display = 'none';
+        }
+        function handleLogin() {
+            const name = document.getElementById('login-name').value.trim();
+            const contact = document.getElementById('login-contact').value.trim();
+            if (!name || !contact) return alert('নাম ও ফোন/ইমেইল দিন!');
+            localStorage.setItem('paitu_user', name);
+            updateAuthButton();
+            closeLoginModal();
+            alert(`স্বাগতম ${name}!`);
+        }
+        function updateAuthButton() {
+            const user = localStorage.getItem('paitu_user');
+            document.getElementById('auth-btn').innerHTML = user ? `👤 ${user}` : `🔐 লগইন`;
+        }
+
+        // লোড হওয়ার পর সেভ করা কাস্টমাইজেশন ফিরিয়ে আনা
+        window.onload = function() {
+            const savedTheme = localStorage.getItem('paitu_theme') || 'dark';
+            const savedLang = localStorage.getItem('paitu_lang') || 'bn';
+            document.getElementById('theme-switcher').value = savedTheme;
+            document.getElementById('lang-switcher').value = savedLang;
+            changeTheme(savedTheme);
+            changeLanguage(savedLang);
+            updateAuthButton();
+
+            if (localStorage.getItem('paitu_custom_title')) document.getElementById('hero-heading').innerHTML = localStorage.getItem('paitu_custom_title');
+            if (localStorage.getItem('paitu_custom_color')) document.documentElement.style.setProperty('--primary', localStorage.getItem('paitu_custom_color'));
+            if (localStorage.getItem('paitu_mfs')) {
+                const mfs = localStorage.getItem('paitu_mfs');
+                document.getElementById('pay-bkash').innerText = mfs;
+                document.getElementById('pay-nagad').innerText = mfs;
+                document.getElementById('pay-rocket').innerText = mfs;
+            }
+            if (localStorage.getItem('paitu_bank')) document.getElementById('pay-bank').innerText = localStorage.getItem('paitu_bank');
+            if (localStorage.getItem('paitu_crypto')) document.getElementById('pay-crypto').innerText = localStorage.getItem('paitu_crypto');
+        };
+    </script>
+</body>
+</html>
