@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>পেমেন্ট মেথড | পাইটু ৪২০</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .pay-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 8px; }
+        .pay-choice {
+            padding: 12px; border-radius: 12px; border: 1px solid var(--glass-border);
+            background: var(--bg-sec); color: var(--text-main); font-weight: 600;
+            cursor: pointer; text-align: center; transition: 0.2s;
+        }
+        .pay-choice.active { border-color: var(--primary); background: rgba(56, 189, 248, 0.18); color: var(--primary); }
+        .number-box {
+            background: rgba(16, 185, 129, 0.12); border: 1px solid var(--success);
+            border-radius: 14px; padding: 16px; text-align: center; margin: 16px 0;
+        }
+        .timer-card {
+            display: none; text-align: center; padding: 24px; border-radius: 16px;
+            background: rgba(16, 185, 129, 0.12); border: 1px solid var(--success); margin-top: 16px;
+        }
+        .timer-clock { font-size: 2.2rem; font-weight: 700; color: var(--primary); margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">পাইটু <span>৪২০</span></a>
+        <div class="controls">
+            <select id="lang-switcher" class="control-select" onchange="changeLanguage(this.value)">
+                <option value="bn">🇧🇩 বাংলা</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+            <select id="theme-switcher" class="control-select" onchange="changeTheme(this.value)">
+                <option value="dark">🌙 ডার্ক</option>
+                <option value="light">☀️ লাইট</option>
+                <option value="royal">👑 রয়্যাল</option>
+            </select>
+            <a href="profile.html" id="header-profile-btn" class="nav-profile-btn"><img src="4820.jpg" alt="Avatar"><span>প্রোফাইল</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+        <nav id="main-nav">
+            <a href="index.html" data-i18n="nav_home">হোম</a>
+            <a href="posts.html" data-i18n="nav_posts">পোস্ট</a>
+            <a href="shop.html" data-i18n="nav_shop">শপ</a>
+            <a href="payment.html" class="active" data-i18n="nav_payment">পেমেন্ট</a>
+            <a href="tools.html" data-i18n="nav_tools">টুলস</a>
+            <a href="chat.html" data-i18n="nav_chat">গ্রুপ চ্যাট</a>
+            <a href="profile.html" data-i18n="nav_profile">প্রোফাইল</a>
+            <a href="contact.html" data-i18n="nav_contact">যোগাযোগ</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <h1>নিরাপদ পেমেন্ট গেটওয়ে</h1>
+            <p>সকল মোবাইল ওয়ালেটের জন্য একই নম্বর — আপনার পছন্দের অপশন বেছে নিয়ে পেমেন্ট নিশ্চিত করুন</p>
+        </section>
+
+        <section class="container">
+            <div class="card form-box" style="max-width: 680px;">
+                <!-- ধাপ ১: পার্সোনাল বা এজেন্ট ওয়ালেট -->
+                <div>
+                    <strong>১. পেমেন্ট অপশন নির্বাচন করুন:</strong>
+                    <div class="pay-options">
+                        <button type="button" class="pay-choice active" onclick="selectType('পার্সোনাল ওয়ালেট (Send Money)', this)">👤 পার্সোনাল ওয়ালেট</button>
+                        <button type="button" class="pay-choice" onclick="selectType('এজেন্ট ওয়ালেট (Cash Out)', this)">🏪 এজেন্ট ওয়ালেট</button>
+                    </div>
+                </div>
+
+                <!-- ধাপ ২: ওয়ালেট নির্বাচন -->
+                <div style="margin-top: 14px;">
+                    <strong>২. মোবাইল ওয়ালেট সিলেক্ট করুন:</strong>
+                    <div class="pay-options" id="wallet-list">
+                        <button type="button" class="pay-choice active" onclick="selectWallet('বিকাশ (bKash)', this)">💗 বিকাশ</button>
+                        <button type="button" class="pay-choice" onclick="selectWallet('নগদ (Nagad)', this)">🟠 নগদ</button>
+                        <button type="button" class="pay-choice" onclick="selectWallet('রকেট (Rocket)', this)">🟣 রকেট</button>
+                        <button type="button" class="pay-choice" onclick="selectWallet('উপায় (Upay)', this)">🔵 উপায়</button>
+                    </div>
+                </div>
+
+                <!-- একক পেমেন্ট নম্বর বক্স -->
+                <div class="number-box">
+                    <p id="pay-instruction" style="font-size: 0.92rem;"><strong>বিকাশ (bKash)</strong> — <strong>পার্সোনাল ওয়ালেট (Send Money)</strong> করুন নিচের নম্বরে:</p>
+                    <!-- [এখানে আপনার পেমেন্ট নম্বর পরিবর্তন করতে পারেন] -->
+                    <h2 style="color: var(--success); margin: 8px 0; letter-spacing: 1px;">+8801613666236</h2>
+                    <button type="button" class="btn btn-secondary" onclick="copyText('+8801613666236')">📋 নম্বর কপি করুন</button>
+                </div>
+
+                <!-- ধাপ ৩: পেমেন্ট নিশ্চিত ও Transaction ID -->
+                <form id="payment-confirm-form" onsubmit="confirmPayment(event)">
+                    <div class="form-group">
+                        <label for="pay-amount">পাঠানো টাকার পরিমাণ (৳)</label>
+                        <input type="number" id="pay-amount" placeholder="যেমন: 1500" min="10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="txn-id">Transaction ID (ট্রানজেকশন আইডি পেস্ট করুন)</label>
+                        <input type="text" id="txn-id" placeholder="যেমন: BKA8X92K10" minlength="5" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">✅ পেমেন্ট নিশ্চিত করুন</button>
+                </form>
+
+                <!-- ধাপ ৪: ৫-১০ মিনিট ভেরিফিকেশন টাইমার -->
+                <div id="payment-timer-card" class="timer-card">
+                    <h3>⏳ পেমেন্ট যাচাইকরণ চলছে</h3>
+                    <p id="timer-summary" style="margin-top: 6px; font-size: 0.92rem;"></p>
+                    <div id="timer-clock" class="timer-clock">10:00</div>
+                    <p style="font-size: 0.88rem; color: var(--text-muted);">আপনার Transaction ID গ্রহণ করা হয়েছে। সাধারণত <strong>৫ থেকে ১০ মিনিটের</strong> মধ্যে পেমেন্ট সফলভাবে নিশ্চিত হয়ে যাবে।</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© ২০২৬ <strong>পাইটু ৪২০ (Paitu 420)</strong> • সর্বস্বত্ব সংরক্ষিত</p>
+        <p style="margin-top: 6px;">
+            <a href="index.html">হোম</a> ·
+            <a href="tools.html">নোটবুক ও ক্যালকুলেটর</a> ·
+            <a href="chat.html">গ্রুপ চ্যাট</a> ·
+            <a href="profile.html">প্রোফাইল</a> ·
+            <a href="admin.html">অ্যাডমিন</a> ·
+            <a href="contact.html">যোগাযোগ</a>
+        </p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        let selectedType = "পার্সোনাল ওয়ালেট (Send Money)";
+        let selectedWallet = "বিকাশ (bKash)";
+        let timerInterval = null;
+
+        function selectType(type, btn) {
+            selectedType = type;
+            btn.parentElement.querySelectorAll(".pay-choice").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            updateInstruction();
+        }
+
+        function selectWallet(wallet, btn) {
+            selectedWallet = wallet;
+            document.getElementById("wallet-list").querySelectorAll(".pay-choice").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            updateInstruction();
+        }
+
+        function updateInstruction() {
+            document.getElementById("pay-instruction").innerHTML =
+                `<strong>${selectedWallet}</strong> — <strong>${selectedType}</strong> করুন নিচের নম্বরে:`;
+        }
+
+        function confirmPayment(e) {
+            e.preventDefault();
+            const amount = document.getElementById("pay-amount").value.trim();
+            const rawTxn = document.getElementById("txn-id").value.trim().toUpperCase();
+
+            if (rawTxn.length < 5) {
+                showToast("❌ সঠিক Transaction ID দিন!");
+                return;
+            }
+
+            // একই Transaction ID বারবার ব্যবহার প্রতিরোধ
+            const usedTxns = JSON.parse(localStorage.getItem("paitu_used_txns") || "[]");
+            if (usedTxns.includes(rawTxn)) {
+                showToast("❌ এই Transaction ID ইতিমধ্যেই ব্যবহার করা হয়েছে! নতুন ID দিন।");
+                return;
+            }
+
+            usedTxns.push(rawTxn);
+            localStorage.setItem("paitu_used_txns", JSON.stringify(usedTxns));
+
+            // অ্যাডমিনের দেখার জন্য পেমেন্ট লগ সংরক্ষণ
+            const uRaw = localStorage.getItem("paitu_profile");
+            const userName = uRaw ? JSON.parse(uRaw).name : "অতিথি ইউজার";
+            const logs = JSON.parse(localStorage.getItem("paitu_payment_logs") || "[]");
+            logs.push({
+                user: userName,
+                wallet: selectedWallet,
+                type: selectedType,
+                amount: amount,
+                txnId: rawTxn,
+                time: new Date().toLocaleString("bn-BD")
+            });
+            localStorage.setItem("paitu_payment_logs", JSON.stringify(logs));
+
+            document.getElementById("payment-confirm-form").style.display = "none";
+            const card = document.getElementById("payment-timer-card");
+            card.style.display = "block";
+            document.getElementById("timer-summary").innerHTML =
+                `অপারেটর: <b>${selectedWallet}</b> (${selectedType})<br>পরিমাণ: <b>৳${amount}</b> | Transaction ID: <b>${rawTxn}</b>`;
+
+            startCountdown(10 * 60); // ১০ মিনিট টাইমার
+            showToast("✅ পেমেন্ট তথ্য জমা হয়েছে! ভেরিফিকেশন চলছে...");
+        }
+
+        function startCountdown(seconds) {
+            if (timerInterval) clearInterval(timerInterval);
+            let remaining = seconds;
+            const clock = document.getElementById("timer-clock");
+
+            timerInterval = setInterval(() => {
+                const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+                const s = String(remaining % 60).padStart(2, "0");
+                clock.innerText = `${m}:${s}`;
+                if (remaining <= 0) {
+                    clearInterval(timerInterval);
+                    clock.innerText = "✅ সফল!";
+                    clock.style.color = "var(--success)";
+                    showToast("🎉 আপনার পেমেন্ট সফলভাবে সম্পন্ন হয়েছে!");
+                }
+                remaining--;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

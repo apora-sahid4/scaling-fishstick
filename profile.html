@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ইউজার প্রোফাইল ও ভেরিফিকেশন | পাইটু ৪২০</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <header>
+        <a href="index.html" class="logo">পাইটু <span>৪২০</span></a>
+        <div class="controls">
+            <select id="lang-switcher" class="control-select" onchange="changeLanguage(this.value)">
+                <option value="bn">🇧🇩 বাংলা</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+            <select id="theme-switcher" class="control-select" onchange="changeTheme(this.value)">
+                <option value="dark">🌙 ডার্ক</option>
+                <option value="light">☀️ লাইট</option>
+                <option value="royal">👑 রয়্যাল</option>
+            </select>
+            <a href="profile.html" id="header-profile-btn" class="nav-profile-btn"><img src="4820.jpg" alt="Avatar"><span>প্রোফাইল</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+        <nav id="main-nav">
+            <a href="index.html" class="">হোম</a>
+            <a href="posts.html" class="">পোস্ট</a>
+            <a href="shop.html" class="">শপ</a>
+            <a href="payment.html" class="">পেমেন্ট</a>
+            <a href="tools.html" class="">টুলস</a>
+            <a href="chat.html" class="">গ্রুপ চ্যাট</a>
+            <a href="profile.html" class="active">প্রোফাইল</a>
+            <a href="contact.html" class="">যোগাযোগ</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <h1>ইউজার প্রোফাইল ও ভেরিফিকেশন</h1>
+            <p>আপনার পছন্দের অ্যাভাটার বেছে নিন, প্রোফাইল কাস্টমাইজ করুন এবং বাংলাদেশের মোবাইল নম্বর দিয়ে আইডি ভেরিফাই করুন</p>
+        </section>
+
+        <section class="container">
+            <div class="profile-grid">
+                <!-- বাম পাশ: প্রোফাইল প্রিভিউ ও অ্যাভাটার সিলেক্টর -->
+                <div class="card profile-preview">
+                    <img id="preview-avatar" src="4820.jpg" alt="প্রোফাইল ছবি" class="main-avatar">
+                    <h3 id="preview-name">অতিথি ইউজার</h3>
+                    <p id="preview-location" style="font-size: 0.9rem;">বাংলাদেশ</p>
+                    <div id="verify-status" class="verify-badge unverified">❌ মোবাইল ভেরিফাইড নয়</div>
+
+                    <div style="margin-top: 18px; width: 100%;">
+                        <strong style="font-size: 0.9rem;">আপনার প্রোফাইল ছবি বেছে নিন:</strong>
+                        <div class="avatar-picker">
+                            <img src="4820.jpg" class="avatar-item selected" onclick="selectAvatar('4820.jpg', this)" alt="Avatar 1">
+                            <img src="4822.jpg" class="avatar-item" onclick="selectAvatar('4822.jpg', this)" alt="Avatar 2">
+                            <img src="4823.jpg" class="avatar-item" onclick="selectAvatar('4823.jpg', this)" alt="Avatar 3">
+                            <img src="4824.jpg" class="avatar-item" onclick="selectAvatar('4824.jpg', this)" alt="Avatar 4">
+                            <img src="4826.jpg" class="avatar-item" onclick="selectAvatar('4826.jpg', this)" alt="Avatar 5">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 16px;" onclick="logoutProfile()">🚪 লগআউট / রিসেট</button>
+                </div>
+
+                <!-- ডান পাশ: কাস্টমাইজেশন ফর্ম ও মোবাইল ভেরিফিকেশন -->
+                <div class="card">
+                    <h3>প্রোফাইল তথ্য ও কাস্টমাইজেশন</h3>
+                    <form id="profile-form" onsubmit="saveProfile(event)">
+                        <div class="form-group">
+                            <label for="p-name">আপনার পূর্ণ নাম</label>
+                            <input type="text" id="p-name" placeholder="যেমন: মো. রাফি আহমেদ" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="p-dob">জন্ম তারিখ</label>
+                            <input type="date" id="p-dob" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="p-gender">লিঙ্গ</label>
+                            <select id="p-gender" required>
+                                <option value="">নির্বাচন করুন</option>
+                                <option value="পুরুষ">পুরুষ</option>
+                                <option value="নারী">নারী</option>
+                                <option value="অন্যান্য">অন্যান্য</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="p-division">বিভাগ (বাংলাদেশ)</label>
+                            <select id="p-division" required>
+                                <option value="">বিভাগ নির্বাচন করুন</option>
+                                <option value="ঢাকা">ঢাকা</option>
+                                <option value="চট্টগ্রাম">চট্টগ্রাম</option>
+                                <option value="রাজশাহী">রাজশাহী</option>
+                                <option value="খুলনা">খুলনা</option>
+                                <option value="বরিশাল">বরিশাল</option>
+                                <option value="সিলেট">সিলেট</option>
+                                <option value="রংপুর">রংপুর</option>
+                                <option value="ময়মনসিংহ">ময়মনসিংহ</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="p-address">জেলা ও বিস্তারিত ঠিকানা (বাংলাদেশের ভেতরে)</label>
+                            <input type="text" id="p-address" placeholder="যেমন: জলসিঁড়ি আবাসন, রূপগঞ্জ, নারায়ণগঞ্জ" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="p-phone">মোবাইল ফোন নম্বর (১১ ডিজিট)</label>
+                            <div class="otp-row">
+                                <input type="tel" id="p-phone" placeholder="017XXXXXXXX" pattern="01[3-9][0-9]{8}" maxlength="11" required>
+                                <button type="button" class="btn btn-secondary" onclick="sendOTP()">📲 কোড পাঠান</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="otp-box" style="display: none;">
+                            <label for="p-otp">ভেরিফিকেশন কোড (OTP) লিখুন</label>
+                            <div class="otp-row">
+                                <input type="text" id="p-otp" placeholder="৬ ডিজিটের কোড দিন" maxlength="6">
+                                <button type="button" class="btn btn-primary" onclick="verifyOTP()">✅ ভেরিফাই করুন</button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">💾 প্রোফাইল সেভ ও লগইন করুন</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+        <footer>
+        <p>© ২০২৬ <strong>পাইটু ৪২০ (Paitu 420)</strong> • সর্বস্বত্ব সংরক্ষিত</p>
+        <p style="margin-top: 6px;">
+            <a href="index.html">হোম</a> ·
+            <a href="tools.html">নোটবুক ও ক্যালকুলেটর</a> ·
+            <a href="chat.html">গ্রুপ চ্যাট</a> ·
+            <a href="profile.html">প্রোফাইল</a> ·
+            <a href="admin.html">অ্যাডমিন</a> ·
+            <a href="contact.html">যোগাযোগ</a>
+        </p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        let selectedAvatar = "4820.jpg";
+        let generatedOTP = null;
+        let isVerified = false;
+
+        document.addEventListener("DOMContentLoaded", loadProfile);
+
+        function selectAvatar(src, el) {
+            selectedAvatar = src;
+            document.getElementById("preview-avatar").src = src;
+            document.querySelectorAll(".avatar-item").forEach(i => i.classList.remove("selected"));
+            if (el) el.classList.add("selected");
+        }
+
+        function sendOTP() {
+            const phone = document.getElementById("p-phone").value.trim();
+            if (!/^01[3-9][0-9]{8}$/.test(phone)) {
+                showToast("সঠিক ১১ ডিজিটের বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 017...)");
+                return;
+            }
+            generatedOTP = String(Math.floor(100000 + Math.random() * 900000));
+            document.getElementById("otp-box").style.display = "block";
+            showToast("আপনার ভেরিফিকেশন কোড: " + generatedOTP);
+        }
+
+        function verifyOTP() {
+            const input = document.getElementById("p-otp").value.trim();
+            if (!generatedOTP) {
+                showToast("আগে 'কোড পাঠান' বাটনে চাপুন");
+                return;
+            }
+            if (input === generatedOTP) {
+                isVerified = true;
+                updateVerifyBadge(true);
+                document.getElementById("otp-box").style.display = "none";
+                showToast("✅ মোবাইল নম্বর ভেরিফিকেশন সম্পন্ন হয়েছে!");
+            } else {
+                showToast("❌ কোডটি মেলেনি, আবার চেষ্টা করুন");
+            }
+        }
+
+        function updateVerifyBadge(verified) {
+            const badge = document.getElementById("verify-status");
+            if (verified) {
+                badge.className = "verify-badge verified";
+                badge.innerText = "✅ ভেরিফায়েড আইডি";
+            } else {
+                badge.className = "verify-badge unverified";
+                badge.innerText = "❌ মোবাইল ভেরিফাইড নয়";
+            }
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            if (!isVerified) {
+                showToast("আগে মোবাইল নম্বরটি OTP দিয়ে ভেরিফাই করুন!");
+                return;
+            }
+            const profile = {
+                avatar: selectedAvatar,
+                name: document.getElementById("p-name").value.trim(),
+                dob: document.getElementById("p-dob").value,
+                gender: document.getElementById("p-gender").value,
+                division: document.getElementById("p-division").value,
+                address: document.getElementById("p-address").value.trim(),
+                phone: document.getElementById("p-phone").value.trim(),
+                verified: true
+            };
+            localStorage.setItem("paitu_profile", JSON.stringify(profile));
+            renderPreview(profile);
+            syncHeaderProfile();
+            showToast("🎉 প্রোফাইল সেভ ও লগইন সফল হয়েছে!");
+        }
+
+        function loadProfile() {
+            const raw = localStorage.getItem("paitu_profile");
+            if (!raw) return;
+            try {
+                const p = JSON.parse(raw);
+                selectedAvatar = p.avatar || "4820.jpg";
+                isVerified = !!p.verified;
+                document.getElementById("p-name").value = p.name || "";
+                document.getElementById("p-dob").value = p.dob || "";
+                document.getElementById("p-gender").value = p.gender || "";
+                document.getElementById("p-division").value = p.division || "";
+                document.getElementById("p-address").value = p.address || "";
+                document.getElementById("p-phone").value = p.phone || "";
+                document.querySelectorAll(".avatar-item").forEach(img => {
+                    img.classList.toggle("selected", img.getAttribute("src") === selectedAvatar);
+                });
+                renderPreview(p);
+            } catch (e) {}
+        }
+
+        function renderPreview(p) {
+            document.getElementById("preview-avatar").src = p.avatar || "4820.jpg";
+            document.getElementById("preview-name").innerText = p.name || "অতিথি ইউজার";
+            document.getElementById("preview-location").innerText = (p.address ? p.address + ", " : "") + (p.division || "বাংলাদেশ");
+            updateVerifyBadge(!!p.verified);
+        }
+
+        function logoutProfile() {
+            localStorage.removeItem("paitu_profile");
+            isVerified = false;
+            generatedOTP = null;
+            document.getElementById("profile-form").reset();
+            updateVerifyBadge(false);
+            document.getElementById("preview-name").innerText = "অতিথি ইউজার";
+            document.getElementById("preview-location").innerText = "বাংলাদেশ";
+            selectAvatar("4820.jpg", document.querySelector(".avatar-item"));
+            syncHeaderProfile();
+            showToast("লগআউট সম্পন্ন হয়েছে");
+        }
+    </script>
+</body>
+</html>
