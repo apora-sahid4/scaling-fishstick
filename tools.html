@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নোটবুক ও ক্যালকুলেটর | পাইটু ৪২০</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">পাইটু <span>৪২০</span></a>
+        <div class="controls">
+            <select id="lang-switcher" class="control-select" onchange="changeLanguage(this.value)">
+                <option value="bn">🇧🇩 বাংলা</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+            <select id="theme-switcher" class="control-select" onchange="changeTheme(this.value)">
+                <option value="dark">🌙 ডার্ক</option>
+                <option value="light">☀️ লাইট</option>
+                <option value="royal">👑 রয়্যাল</option>
+            </select>
+            <a href="profile.html" id="header-profile-btn" class="nav-profile-btn"><img src="4820.jpg" alt="Avatar"><span>প্রোফাইল</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+        <nav id="main-nav">
+            <a href="index.html" class="">হোম</a>
+            <a href="posts.html" class="">পোস্ট</a>
+            <a href="shop.html" class="">শপ</a>
+            <a href="payment.html" class="">পেমেন্ট</a>
+            <a href="tools.html" class="active">টুলস</a>
+            <a href="chat.html" class="">গ্রুপ চ্যাট</a>
+            <a href="profile.html" class="">প্রোফাইল</a>
+            <a href="contact.html" class="">যোগাযোগ</a>
+        </nav>
+    </header>
+    <main>
+        <section class="page-banner">
+            <h1>নোটবুক ও হিসাব ক্যালকুলেটর</h1>
+            <p>আপনার প্রয়োজনীয় নোট লিখে সেভ করুন এবং সহজ ক্যালকুলেটর দিয়ে দ্রুত হিসাব করুন</p>
+        </section>
+
+        <section class="container">
+            <div class="profile-grid">
+                <!-- ক্যালকুলেটর -->
+                <div class="card calc-box" style="width: 100%;">
+                    <h3 style="text-align: center;">🧮 স্মার্ট ক্যালকুলেটর</h3>
+                    <input type="text" id="calc-disp" class="calc-display" value="0" readonly>
+                    <div class="calc-keys">
+                        <button class="op" onclick="clearCalc()">C</button>
+                        <button class="op" onclick="backCalc()">⌫</button>
+                        <button class="op" onclick="addCalc('%')">%</button>
+                        <button class="op" onclick="addCalc('/')">÷</button>
+                        <button onclick="addCalc('7')">7</button>
+                        <button onclick="addCalc('8')">8</button>
+                        <button onclick="addCalc('9')">9</button>
+                        <button class="op" onclick="addCalc('*')">×</button>
+                        <button onclick="addCalc('4')">4</button>
+                        <button onclick="addCalc('5')">5</button>
+                        <button onclick="addCalc('6')">6</button>
+                        <button class="op" onclick="addCalc('-')">−</button>
+                        <button onclick="addCalc('1')">1</button>
+                        <button onclick="addCalc('2')">2</button>
+                        <button onclick="addCalc('3')">3</button>
+                        <button class="op" onclick="addCalc('+')">+</button>
+                        <button onclick="addCalc('0')">0</button>
+                        <button onclick="addCalc('.')">.</button>
+                        <button class="eq" onclick="solveCalc()">=</button>
+                    </div>
+                </div>
+
+                <!-- কাস্টমার ও অ্যাডমিন নোটবুক -->
+                <div class="card">
+                    <h3>📓 পার্সোনাল নোটবুক</h3>
+                    <form onsubmit="addNote(event)">
+                        <div class="form-group">
+                            <label for="note-title">নোটের শিরোনাম</label>
+                            <input type="text" id="note-title" placeholder="যেমন: আজকের হিসাব / অর্ডার নোট" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="note-body">বিস্তারিত নোট</label>
+                            <textarea id="note-body" rows="3" placeholder="এখানে আপনার নোট লিখুন..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">💾 নোট সেভ করুন</button>
+                    </form>
+
+                    <div id="notes-list" style="margin-top: 18px;"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>© ২০২৬ <strong>পাইটু ৪২০ (Paitu 420)</strong> • সর্বস্বত্ব সংরক্ষিত</p>
+        <p style="margin-top: 6px;">
+            <a href="index.html">হোম</a> ·
+            <a href="tools.html">নোটবুক ও ক্যালকুলেটর</a> ·
+            <a href="chat.html">গ্রুপ চ্যাট</a> ·
+            <a href="profile.html">প্রোফাইল</a> ·
+            <a href="admin.html">অ্যাডমিন</a> ·
+            <a href="contact.html">যোগাযোগ</a>
+        </p>
+    </footer>
+    <script src="app.js"></script>
+    <script>
+        // ক্যালকুলেটর লজিক
+        let expr = "";
+        function addCalc(val) {
+            const d = document.getElementById("calc-disp");
+            expr = (expr === "0" ? "" : expr) + val;
+            d.value = expr;
+        }
+        function clearCalc() { expr = ""; document.getElementById("calc-disp").value = "0"; }
+        function backCalc() { expr = expr.slice(0, -1); document.getElementById("calc-disp").value = expr || "0"; }
+        function solveCalc() {
+            try {
+                const res = Function('"use strict";return (' + expr + ')')();
+                expr = String(res);
+                document.getElementById("calc-disp").value = expr;
+            } catch (e) {
+                showToast("সঠিক হিসাব লিখুন");
+            }
+        }
+
+        // নোটবুক লজিক
+        document.addEventListener("DOMContentLoaded", renderNotes);
+        function addNote(e) {
+            e.preventDefault();
+            const title = document.getElementById("note-title").value.trim();
+            const body = document.getElementById("note-body").value.trim();
+            const notes = JSON.parse(localStorage.getItem("paitu_notes") || "[]");
+            notes.unshift({ title, body, time: new Date().toLocaleString("bn-BD") });
+            localStorage.setItem("paitu_notes", JSON.stringify(notes));
+            e.target.reset();
+            renderNotes();
+            showToast("নোট সেভ হয়েছে!");
+        }
+        function deleteNote(idx) {
+            const notes = JSON.parse(localStorage.getItem("paitu_notes") || "[]");
+            notes.splice(idx, 1);
+            localStorage.setItem("paitu_notes", JSON.stringify(notes));
+            renderNotes();
+        }
+        function renderNotes() {
+            const notes = JSON.parse(localStorage.getItem("paitu_notes") || "[]");
+            const box = document.getElementById("notes-list");
+            if (!notes.length) {
+                box.innerHTML = "<p style='color:var(--text-muted);'>এখনো কোনো নোট সেভ করা হয়নি।</p>";
+                return;
+            }
+            box.innerHTML = notes.map((n, i) => `
+                <div class="note-item">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <strong>${n.title}</strong>
+                        <button onclick="deleteNote(${i})" style="background:none;border:none;color:var(--accent);cursor:pointer;font-weight:700;">✕</button>
+                    </div>
+                    <p style="margin-top:4px;">${n.body}</p>
+                    <small style="color:var(--text-muted);">${n.time}</small>
+                </div>
+            `).join("");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>অ্যাডমিন লগইন ও প্যানেল | পাইটু ৪২০</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">পাইটু <span>৪২০</span></a>
+        <div class="controls">
+            <select id="lang-switcher" class="control-select" onchange="changeLanguage(this.value)">
+                <option value="bn">🇧🇩 বাংলা</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+            <select id="theme-switcher" class="control-select" onchange="changeTheme(this.value)">
+                <option value="dark">🌙 ডার্ক</option>
+                <option value="light">☀️ লাইট</option>
+                <option value="royal">👑 রয়্যাল</option>
+            </select>
+            <a href="profile.html" id="header-profile-btn" class="nav-profile-btn"><img src="4820.jpg" alt="Avatar"><span>প্রোফাইল</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+        <nav id="main-nav">
+            <a href="index.html">হোম</a>
+            <a href="posts.html">ব্যক্তিগত পোস্ট</a>
+            <a href="shop.html">প্রোডাক্ট শপ</a>
+            <a href="payment.html">পেমেন্ট মেথড</a>
+            <a href="profile.html">প্রোফাইল</a>
+            <a href="admin.html" class="active">অ্যাডমিন</a>
+            <a href="contact.html">যোগাযোগ</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <h1>অ্যাডমিন কন্ট্রোল প্যানেল</h1>
+            <p>ওয়েবসাইটের মালিক হিসেবে লগইন করুন, আপনার অ্যাডমিন প্রোফাইল ও সাইটের তথ্য পরিচালনা করুন</p>
+        </section>
+
+        <section class="container">
+            <!-- অ্যাডমিন লগইন বক্স -->
+            <div id="admin-login-box" class="card form-box">
+                <div style="text-align: center;">
+                    <div class="admin-avatar-wrap" onclick="openLightbox()">
+                        <img id="login-admin-avatar" src="13395.jpg" alt="Admin" class="admin-avatar">
+                        <span class="online-dot" title="Active Now"></span>
+                    </div>
+                    <div>
+                        <span class="active-pill">Active Now • অ্যাক্টিভ অ্যাডমিন</span>
+                    </div>
+                    <p style="font-size: 0.85rem; margin-top: 6px;">(ছবিতে ক্লিক করলে বড় করে দেখা যাবে)</p>
+                </div>
+
+                <form onsubmit="adminLogin(event)" style="margin-top: 12px;">
+                    <div class="form-group">
+                        <label for="admin-user">অ্যাডমিন ইউজারনেম</label>
+                        <input type="text" id="admin-user" placeholder="admin" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-pass">অ্যাডমিন পাসওয়ার্ড</label>
+                        <input type="password" id="admin-pass" placeholder="পাসওয়ার্ড দিন (ডিফল্ট: paitu420)" <!-- ডিফল্ট পাসওয়ার্ড পরিবর্তন করতে নিচের JS অংশে দেখুন --> required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">🔐 অ্যাডমিন লগইন করুন</button>
+                </form>
+            </div>
+
+            <!-- অ্যাডমিন ড্যাশবোর্ড (লগইনের পর দেখাবে) -->
+            <div id="admin-dashboard" class="profile-grid" style="display: none;">
+                <div class="card profile-preview">
+                    <div class="admin-avatar-wrap" onclick="openLightbox()">
+                        <img id="dash-admin-avatar" src="13395.jpg" alt="Admin Avatar" class="admin-avatar">
+                        <span class="online-dot" title="Active Now"></span>
+                    </div>
+                    <h3 id="dash-admin-name" style="margin-top: 10px;">পাইটু ৪২০ (Admin)</h3>
+                    <span class="active-pill">অ্যাক্টিভ অনলাইন</span>
+
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 14px;" onclick="openLightbox()">🔍 ছবি বড় করে দেখুন</button>
+
+                    <div style="margin-top: 16px; width: 100%;">
+                        <strong style="font-size: 0.88rem;">ফোন থেকে নতুন ছবি দিন অথবা নিচ থেকে বাছুন:</strong>
+                        <input type="file" accept="image/*" onchange="uploadAdminPhoto(event)" style="margin-top: 8px; width: 100%; font-size: 0.85rem;">
+                        <div class="avatar-picker">
+                            <img src="13395.jpg" class="avatar-item selected" onclick="setAdminAvatar('13395.jpg')" alt="Default">
+                            <img src="4820.jpg" class="avatar-item" onclick="setAdminAvatar('4820.jpg')" alt="A1">
+                            <img src="4822.jpg" class="avatar-item" onclick="setAdminAvatar('4822.jpg')" alt="A2">
+                            <img src="4823.jpg" class="avatar-item" onclick="setAdminAvatar('4823.jpg')" alt="A3">
+                        </div>
+                    </div>
+
+                    <button class="btn btn-secondary" style="width: 100%; margin-top: 16px;" onclick="adminLogout()">🚪 অ্যাডমিন লগআউট</button>
+                </div>
+
+                <div class="card">
+                    <h3>অ্যাডমিন সেটিংস ও স্ট্যাটাস</h3>
+                    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+                        <div class="card" style="padding: 16px;">
+                            <span class="badge">সাইট স্ট্যাটাস</span>
+                            <h3 style="color: var(--success); margin-top: 6px;">● লাইভ ও সক্রিয়</h3>
+                        </div>
+                        <div class="card" style="padding: 16px;">
+                            <span class="badge">লগইন ইউজার</span>
+                            <h3 id="admin-user-status" style="margin-top: 6px;">চেক করা হচ্ছে...</h3>
+                        </div>
+                    </div>
+
+                    <form onsubmit="updateAdminSettings(event)" style="margin-top: 16px;">
+                        <div class="form-group">
+                            <label for="new-admin-name">অ্যাডমিন ডিসপ্লে নাম</label>
+                            <input type="text" id="new-admin-name" value="পাইটু ৪২০ (Admin)" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-admin-pass">নতুন অ্যাডমিন পাসওয়ার্ড (পরিবর্তন করতে চাইলে)</label>
+                            <input type="password" id="new-admin-pass" placeholder="নতুন পাসওয়ার্ড লিখুন">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">💾 সেটিংস সেভ করুন</button>
+                    </form>
+
+                    <hr style="border-color: var(--glass-border); margin: 20px 0;">
+                    <h3>📢 নোটিশ বোর্ড আপডেট করুন</h3>
+                    <div class="form-group" style="margin-top: 10px;">
+                        <input type="text" id="admin-notice-input" placeholder="হোম পেজের নোটিশ লিখুন...">
+                    </div>
+                    <button type="button" class="btn btn-primary" style="width: 100%;" onclick="publishNotice()">📢 নোটিশ প্রকাশ করুন</button>
+
+                    <hr style="border-color: var(--glass-border); margin: 20px 0;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <h3>🤖 Nova AI ও ইউজার চ্যাট লগ</h3>
+                        <button type="button" class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="loadAdminNovaLogs()">রিফ্রেশ</button>
+                    </div>
+                    <div id="admin-nova-logs" style="margin-top: 10px; max-height: 240px; overflow-y: auto;"></div>
+
+                    <hr style="border-color: var(--glass-border); margin: 20px 0;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <h3>💳 পেমেন্ট ও Transaction ID লগ</h3>
+                        <button type="button" class="btn btn-secondary" style="padding:5px 10px;font-size:0.8rem;" onclick="loadAdminPaymentLogs()">রিফ্রেশ</button>
+                    </div>
+                    <div id="admin-payment-logs" style="margin-top: 10px; max-height: 240px; overflow-y: auto;"></div>
+                
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- বড় করে ছবি দেখার লাইটবক্স -->
+    <div id="lightbox" class="lightbox-modal" onclick="closeLightbox(event)">
+        <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox(event, true)">✕</button>
+            <img id="lightbox-img" src="13395.jpg" alt="Admin Profile Large View">
+            <p style="margin-top: 10px; color: #fff; font-weight: 600;">পাইটু ৪২০ • অ্যাডমিন প্রোফাইল</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© ২০২৬ <strong>পাইটু ৪২০ (Paitu 420)</strong> • সর্বস্বত্ব সংরক্ষিত</p>
+        <p style="margin-top: 6px;">
+            <a href="index.html">হোম</a> ·
+            <a href="posts.html">পোস্ট</a> ·
+            <a href="shop.html">শপ</a> ·
+            <a href="payment.html">পেমেন্ট</a> ·
+            <a href="profile.html">প্রোফাইল</a> ·
+            <a href="contact.html">যোগাযোগ</a> ·
+            <a href="admin.html">অ্যাডমিন</a>
+        </p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        let currentAdminAvatar = localStorage.getItem("paitu_admin_avatar") || "13395.jpg";
+
+        document.addEventListener("DOMContentLoaded", () => {
+            applyAdminAvatar(currentAdminAvatar);
+            const savedName = localStorage.getItem("paitu_admin_name");
+            if (savedName) {
+                document.getElementById("dash-admin-name").innerText = savedName;
+                document.getElementById("new-admin-name").value = savedName;
+            }
+            if (localStorage.getItem("paitu_admin_logged") === "true") {
+                showDashboard(); loadAdminNovaLogs(); loadAdminPaymentLogs();
+            }
+        });
+
+        function applyAdminAvatar(src) {
+            currentAdminAvatar = src;
+            document.getElementById("login-admin-avatar").src = src;
+            document.getElementById("dash-admin-avatar").src = src;
+            document.getElementById("lightbox-img").src = src;
+        }
+
+        function setAdminAvatar(src) {
+            localStorage.setItem("paitu_admin_avatar", src);
+            applyAdminAvatar(src);
+            showToast("অ্যাডমিন ছবি আপডেট হয়েছে!");
+        }
+
+        function uploadAdminPhoto(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                setAdminAvatar(reader.result);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function adminLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById("admin-user").value.trim();
+            const pass = document.getElementById("admin-pass").value.trim();
+            const savedPass = localStorage.getItem("paitu_admin_pass") || "paitu420";
+
+            if (user === "admin" && pass === savedPass) {
+                localStorage.setItem("paitu_admin_logged", "true");
+                showDashboard(); loadAdminNovaLogs(); loadAdminPaymentLogs();
+                showToast("✅ অ্যাডমিন প্যানেলে স্বাগতম!");
+            } else {
+                showToast("❌ ভুল ইউজারনেম বা পাসওয়ার্ড!");
+            }
+        }
+
+        function showDashboard() {
+            document.getElementById("admin-login-box").style.display = "none";
+            document.getElementById("admin-dashboard").style.display = "grid";
+            const uRaw = localStorage.getItem("paitu_profile");
+            document.getElementById("admin-user-status").innerText = uRaw ? JSON.parse(uRaw).name + " (ভেরিফায়েড)" : "কোনো ইউজার লগইন নেই";
+        }
+
+        function updateAdminSettings(e) {
+            e.preventDefault();
+            const newName = document.getElementById("new-admin-name").value.trim();
+            const newPass = document.getElementById("new-admin-pass").value.trim();
+            localStorage.setItem("paitu_admin_name", newName);
+            document.getElementById("dash-admin-name").innerText = newName;
+            if (newPass) {
+                localStorage.setItem("paitu_admin_pass", newPass);
+                document.getElementById("new-admin-pass").value = "";
+            }
+            showToast("💾 অ্যাডমিন সেটিংস সেভ হয়েছে!");
+        }
+
+        
+        function publishNotice() {
+            const val = document.getElementById("admin-notice-input").value.trim();
+            if (!val) return;
+            localStorage.setItem("paitu_notice", val);
+            showToast("📢 নতুন নোটিশ প্রকাশ করা হয়েছে!");
+        }
+
+        
+        function loadAdminPaymentLogs() {
+            const logs = JSON.parse(localStorage.getItem("paitu_payment_logs") || "[]");
+            const box = document.getElementById("admin-payment-logs");
+            if (!box) return;
+            if (!logs.length) {
+                box.innerHTML = "<p style='color:var(--text-muted);'>এখনো কোনো পেমেন্ট Transaction ID জমা পড়েনি।</p>";
+                return;
+            }
+            box.innerHTML = logs.slice().reverse().map(p => `
+                <div class="chat-log-item">
+                    <strong style="color:var(--primary);">${p.wallet}</strong> (${p.type})
+                    <p style="margin-top:4px;"><b>ইউজার:</b> ${p.user} | <b>পরিমাণ:</b> ৳${p.amount}</p>
+                    <p style="color:var(--success);"><b>Transaction ID:</b> ${p.txnId}</p>
+                    <small style="color:var(--text-muted);">${p.time}</small>
+                </div>
+            `).join("");
+        }
+    
+        function loadAdminNovaLogs() {
+            const logs = JSON.parse(localStorage.getItem("paitu_nova_chats") || "[]");
+            const box = document.getElementById("admin-nova-logs");
+            if (!box) return;
+            if (!logs.length) {
+                box.innerHTML = "<p style='color:var(--text-muted);'>এখনো কোনো ইউজার Nova AI-তে মেসেজ করেনি।</p>";
+                return;
+            }
+            box.innerHTML = logs.slice().reverse().map(l => `
+                <div class="chat-log-item">
+                    <strong style="color:var(--primary);">${l.user}</strong> <small style="color:var(--text-muted);">(${l.time})</small>
+                    <p style="margin-top:4px;"><b>প্রশ্ন:</b> ${l.question}</p>
+                    <p style="color:var(--success);"><b>Nova AI:</b> ${l.reply}</p>
+                </div>
+            `).join("");
+        }
+    
+        function adminLogout() {
+            localStorage.removeItem("paitu_admin_logged");
+            document.getElementById("admin-dashboard").style.display = "none";
+            document.getElementById("admin-login-box").style.display = "block";
+            showToast("অ্যাডমিন লগআউট হয়েছে");
+        }
+
+        function openLightbox() {
+            document.getElementById("lightbox").classList.add("open");
+        }
+
+        function closeLightbox(e, force = false) {
+            if (force || e.target.id === "lightbox") {
+                document.getElementById("lightbox").classList.remove("open");
+            }
+        }
+    </script>
+</body>
+</html>

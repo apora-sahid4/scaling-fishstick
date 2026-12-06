@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ব্যক্তিগত পোস্ট | পাইটু ৪২০</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <header>
+        <a href="index.html" class="logo">পাইটু <span>৪২০</span></a>
+        <div class="controls">
+            <select id="lang-switcher" class="control-select" onchange="changeLanguage(this.value)">
+                <option value="bn">🇧🇩 বাংলা</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+            <select id="theme-switcher" class="control-select" onchange="changeTheme(this.value)">
+                <option value="dark">🌙 ডার্ক</option>
+                <option value="light">☀️ লাইট</option>
+                <option value="royal">👑 রয়্যাল</option>
+            </select>
+            <a href="profile.html" id="header-profile-btn" class="nav-profile-btn"><img src="4820.jpg" alt="Avatar"><span>প্রোফাইল</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+        <nav id="main-nav">
+            <a href="index.html" class="">হোম</a>
+            <a href="posts.html" class="active">পোস্ট</a>
+            <a href="shop.html" class="">শপ</a>
+            <a href="payment.html" class="">পেমেন্ট</a>
+            <a href="tools.html" class="">টুলস</a>
+            <a href="chat.html" class="">গ্রুপ চ্যাট</a>
+            <a href="profile.html" class="">প্রোফাইল</a>
+            <a href="contact.html" class="">যোগাযোগ</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <h1>ব্যক্তিগত পোস্ট ও ব্লগ</h1>
+            <p>আমার দৈনন্দিন অভিজ্ঞতা, ওয়েব ডেভেলপমেন্ট নোট ও গুরুত্বপূর্ণ আপডেটসমূহ</p>
+        </section>
+
+        <section class="container">
+            <div class="grid">
+                <article class="card">
+                    <div>
+                        <span class="badge">আপডেট</span>
+                        <h3 style="margin-top: 10px;">নতুন মাল্টি-পেজ ওয়েবসাইট চালু</h3>
+                        <p style="margin-top: 8px;">এখন থেকে পাইটু ৪২০ ওয়েবসাইটের প্রতিটি অংশ—ব্লগ, শপ, পেমেন্ট ও যোগাযোগ—আলাদা আলাদা পাতায় আরও দ্রুত ও পরিচ্ছন্নভাবে দেখা যাবে।</p>
+                    </div>
+                    <small style="color: var(--text-muted);">📅 ডিসেম্বর ২০২৬</small>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <span class="badge">টেকনোলজি</span>
+                        <h3 style="margin-top: 10px;">মোবাইল থেকেই ওয়েবসাইট তৈরি</h3>
+                        <p style="margin-top: 8px;">Acode এবং GitHub ব্যবহার করে কম্পিউটার ছাড়াই শুধুমাত্র স্মার্টফোন দিয়ে পেশাদার ওয়েবসাইট তৈরি ও প্রকাশ করা সম্ভব।</p>
+                    </div>
+                    <small style="color: var(--text-muted);">📅 ডিসেম্বর ২০২৬</small>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <span class="badge">ডিজাইন</span>
+                        <h3 style="margin-top: 10px;">ডার্ক গ্লাসমরফিজম থিম</h3>
+                        <p style="margin-top: 8px;">চোখের আরামের জন্য ডার্ক, লাইট এবং রয়্যাল—তিনটি ভিন্ন থিমেই পুরো ওয়েবসাইটটি উপভোগ করতে পারবেন।</p>
+                    </div>
+                    <small style="color: var(--text-muted);">📅 ডিসেম্বর ২০২৬</small>
+                </article>
+            </div>
+        </section>
+    </main>
+
+        <footer>
+        <p>© ২০২৬ <strong>পাইটু ৪২০ (Paitu 420)</strong> • সর্বস্বত্ব সংরক্ষিত</p>
+        <p style="margin-top: 6px;">
+            <a href="index.html">হোম</a> ·
+            <a href="tools.html">নোটবুক ও ক্যালকুলেটর</a> ·
+            <a href="chat.html">গ্রুপ চ্যাট</a> ·
+            <a href="profile.html">প্রোফাইল</a> ·
+            <a href="admin.html">অ্যাডমিন</a> ·
+            <a href="contact.html">যোগাযোগ</a>
+        </p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>

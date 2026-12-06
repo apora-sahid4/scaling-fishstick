@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>গ্রুপ চ্যাট | পাইটু ৪২০</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">পাইটু <span>৪২০</span></a>
+        <div class="controls">
+            <select id="lang-switcher" class="control-select" onchange="changeLanguage(this.value)">
+                <option value="bn">🇧🇩 বাংলা</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+            <select id="theme-switcher" class="control-select" onchange="changeTheme(this.value)">
+                <option value="dark">🌙 ডার্ক</option>
+                <option value="light">☀️ লাইট</option>
+                <option value="royal">👑 রয়্যাল</option>
+            </select>
+            <a href="profile.html" id="header-profile-btn" class="nav-profile-btn"><img src="4820.jpg" alt="Avatar"><span>প্রোফাইল</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+        <nav id="main-nav">
+            <a href="index.html" class="">হোম</a>
+            <a href="posts.html" class="">পোস্ট</a>
+            <a href="shop.html" class="">শপ</a>
+            <a href="payment.html" class="">পেমেন্ট</a>
+            <a href="tools.html" class="">টুলস</a>
+            <a href="chat.html" class="active">গ্রুপ চ্যাট</a>
+            <a href="profile.html" class="">প্রোফাইল</a>
+            <a href="contact.html" class="">যোগাযোগ</a>
+        </nav>
+    </header>
+    <main>
+        <section class="page-banner">
+            <h1>কমিউনিটি গ্রুপ চ্যাট</h1>
+            <p>সকল মেম্বার ও অ্যাডমিনের সাথে সরাসরি আলোচনা ও মতামত বিনিময় করুন</p>
+        </section>
+
+        <section class="container">
+            <div class="card form-box" style="max-width: 760px;">
+                <div id="group-chat-window" class="chat-window"></div>
+                <form onsubmit="sendGroupMsg(event)" style="display: flex; gap: 10px;">
+                    <input type="text" id="group-input" placeholder="গ্রুপে আপনার মেসেজ লিখুন..." required style="flex:1;padding:12px;border-radius:10px;border:1px solid var(--glass-border);background:var(--bg-sec);color:var(--text-main);">
+                    <button type="submit" class="btn btn-primary">পাঠান</button>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>© ২০২৬ <strong>পাইটু ৪২০ (Paitu 420)</strong> • সর্বস্বত্ব সংরক্ষিত</p>
+        <p style="margin-top: 6px;">
+            <a href="index.html">হোম</a> ·
+            <a href="tools.html">নোটবুক ও ক্যালকুলেটর</a> ·
+            <a href="chat.html">গ্রুপ চ্যাট</a> ·
+            <a href="profile.html">প্রোফাইল</a> ·
+            <a href="admin.html">অ্যাডমিন</a> ·
+            <a href="contact.html">যোগাযোগ</a>
+        </p>
+    </footer>
+    <script src="app.js"></script>
+    <script>
+        const defaultMsgs = [
+            { name: "পাইটু ৪২০ (Admin)", avatar: "13395.jpg", text: "গ্রুপ চ্যাটে সবাইকে স্বাগতম! যেকোনো প্রশ্ন বা মতামত এখানে লিখতে পারেন।", time: "আজ", mine: false },
+            { name: "রাফি আহমেদ", avatar: "4820.jpg", text: "নতুন ওয়েবসাইটের ডিজাইনটা দারুণ হয়েছে!", time: "আজ", mine: false }
+        ];
+
+        document.addEventListener("DOMContentLoaded", renderGroupChat);
+
+        function renderGroupChat() {
+            const msgs = JSON.parse(localStorage.getItem("paitu_group_chat") || "null") || defaultMsgs;
+            const win = document.getElementById("group-chat-window");
+            win.innerHTML = msgs.map(m => `
+                <div class="chat-msg ${m.mine ? 'mine' : ''}">
+                    <img src="${m.avatar || '4820.jpg'}" alt="Avatar">
+                    <div class="chat-bubble">
+                        <strong style="font-size:0.8rem;color:var(--primary);">${m.name}</strong>
+                        <p style="margin:2px 0;">${m.text}</p>
+                        <small style="font-size:0.72rem;color:var(--text-muted);">${m.time}</small>
+                    </div>
+                </div>
+            `).join("");
+            win.scrollTop = win.scrollHeight;
+        }
+
+        function sendGroupMsg(e) {
+            e.preventDefault();
+            const input = document.getElementById("group-input");
+            const text = input.value.trim();
+            if (!text) return;
+
+            const uRaw = localStorage.getItem("paitu_profile");
+            const u = uRaw ? JSON.parse(uRaw) : { name: "অতিথি ইউজার", avatar: "4820.jpg" };
+
+            const msgs = JSON.parse(localStorage.getItem("paitu_group_chat") || "null") || [...defaultMsgs];
+            msgs.push({
+                name: u.name || "অতিথি ইউজার",
+                avatar: u.avatar || "4820.jpg",
+                text,
+                time: new Date().toLocaleTimeString("bn-BD", { hour: '2-digit', minute: '2-digit' }),
+                mine: true
+            });
+            localStorage.setItem("paitu_group_chat", JSON.stringify(msgs));
+            input.value = "";
+            renderGroupChat();
+        }
+    </script>
+</body>
+</html>

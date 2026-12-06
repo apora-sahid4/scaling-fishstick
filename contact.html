@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>যোগাযোগ | পাইটু ৪২০</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <header>
+        <a href="index.html" class="logo">পাইটু <span>৪২০</span></a>
+        <div class="controls">
+            <select id="lang-switcher" class="control-select" onchange="changeLanguage(this.value)">
+                <option value="bn">🇧🇩 বাংলা</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+            <select id="theme-switcher" class="control-select" onchange="changeTheme(this.value)">
+                <option value="dark">🌙 ডার্ক</option>
+                <option value="light">☀️ লাইট</option>
+                <option value="royal">👑 রয়্যাল</option>
+            </select>
+            <a href="profile.html" id="header-profile-btn" class="nav-profile-btn"><img src="4820.jpg" alt="Avatar"><span>প্রোফাইল</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+        <nav id="main-nav">
+            <a href="index.html" class="">হোম</a>
+            <a href="posts.html" class="">পোস্ট</a>
+            <a href="shop.html" class="">শপ</a>
+            <a href="payment.html" class="">পেমেন্ট</a>
+            <a href="tools.html" class="">টুলস</a>
+            <a href="chat.html" class="">গ্রুপ চ্যাট</a>
+            <a href="profile.html" class="">প্রোফাইল</a>
+            <a href="contact.html" class="active">যোগাযোগ</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <h1>সরাসরি যোগাযোগ</h1>
+            <p>আপনার যেকোনো প্রশ্ন, মতামত বা কাজের প্রয়োজনে নিচের ফর্মে মেসেজ পাঠান</p>
+        </section>
+
+        <section class="container">
+            <div class="card form-box">
+                <form onsubmit="event.preventDefault(); showToast('আপনার মেসেজ পাঠানো হয়েছে!'); this.reset();">
+                    <div class="form-group">
+                        <label for="name">আপনার নাম</label>
+                        <input type="text" id="name" placeholder="এখানে আপনার নাম লিখুন" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">ইমেইল বা ফোন নম্বর</label>
+                        <input type="text" id="email" placeholder="example@gmail.com বা 01XXXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">আপনার বার্তা</label>
+                        <textarea id="message" rows="4" placeholder="আপনার বিস্তারিত বার্তা লিখুন..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">📩 মেসেজ পাঠান</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+        <footer>
+        <p>© ২০২৬ <strong>পাইটু ৪২০ (Paitu 420)</strong> • সর্বস্বত্ব সংরক্ষিত</p>
+        <p style="margin-top: 6px;">
+            <a href="index.html">হোম</a> ·
+            <a href="tools.html">নোটবুক ও ক্যালকুলেটর</a> ·
+            <a href="chat.html">গ্রুপ চ্যাট</a> ·
+            <a href="profile.html">প্রোফাইল</a> ·
+            <a href="admin.html">অ্যাডমিন</a> ·
+            <a href="contact.html">যোগাযোগ</a>
+        </p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
