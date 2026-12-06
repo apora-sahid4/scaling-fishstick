@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রোডাক্ট শপ | পাইটু ৪২০</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <header>
+        <a href="index.html" class="logo">পাইটু <span>৪২০</span></a>
+        <div class="controls">
+            <select id="lang-switcher" class="control-select" onchange="changeLanguage(this.value)">
+                <option value="bn">🇧🇩 বাংলা</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+            <select id="theme-switcher" class="control-select" onchange="changeTheme(this.value)">
+                <option value="dark">🌙 ডার্ক</option>
+                <option value="light">☀️ লাইট</option>
+                <option value="royal">👑 রয়্যাল</option>
+            </select>
+            <a href="profile.html" id="header-profile-btn" class="nav-profile-btn"><img src="4820.jpg" alt="Avatar"><span>প্রোফাইল</span></a>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </div>
+        <nav id="main-nav">
+            <a href="index.html" class="">হোম</a>
+            <a href="posts.html" class="">পোস্ট</a>
+            <a href="shop.html" class="active">শপ</a>
+            <a href="payment.html" class="">পেমেন্ট</a>
+            <a href="tools.html" class="">টুলস</a>
+            <a href="chat.html" class="">গ্রুপ চ্যাট</a>
+            <a href="profile.html" class="">প্রোফাইল</a>
+            <a href="contact.html" class="">যোগাযোগ</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-banner">
+            <h1>প্রোডাক্ট শপ</h1>
+            <p>আপনার প্রয়োজনীয় ডিজিটাল প্রোডাক্ট ও সার্ভিস বেছে নিন</p>
+        </section>
+
+        <section class="container">
+            <div class="grid">
+                <div class="card">
+                    <div>
+                        <span class="badge">জনপ্রিয়</span>
+                        <h3 style="margin-top: 10px;">প্রিমিয়াম ওয়েবসাইট টেমপ্লেট</h3>
+                        <p style="margin-top: 8px;">মোবাইল-ফ্রেন্ডলি ডার্ক গ্লাসমরফিজম ওয়েবসাইট ডিজাইন, সম্পূর্ণ বাংলা ও ইংরেজি সাপোর্টসহ।</p>
+                    </div>
+                    <div>
+                        <div class="price" style="margin-bottom: 12px;">৳ ১,৫০০</div>
+                        <a href="payment.html" class="btn btn-primary" style="width: 100%;">অর্ডার করুন</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="badge">সার্ভিস</span>
+                        <h3 style="margin-top: 10px;">ডোমেইন ও GitHub সেটআপ</h3>
+                        <p style="margin-top: 8px;">আপনার নিজস্ব `.com.bd` বা `.info.bd` ডোমেইনসহ ওয়েবসাইট সম্পূর্ণ লাইভ করে দেওয়া হবে।</p>
+                    </div>
+                    <div>
+                        <div class="price" style="margin-bottom: 12px;">৳ ১,২০০</div>
+                        <a href="payment.html" class="btn btn-primary" style="width: 100%;">অর্ডার করুন</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div>
+                        <span class="badge">কাস্টম</span>
+                        <h3 style="margin-top: 10px;">পার্সোনাল পোর্টফোলিও প্যাকেজ</h3>
+                        <p style="margin-top: 8px;">আপনার ছবি, বায়ো, ব্লগ ও যোগাযোগ ফর্মসহ সম্পূর্ণ কাস্টমাইজড পার্সোনাল ওয়েবসাইট।</p>
+                    </div>
+                    <div>
+                        <div class="price" style="margin-bottom: 12px;">৳ ২,৫০০</div>
+                        <a href="payment.html" class="btn btn-primary" style="width: 100%;">অর্ডার করুন</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+        <footer>
+        <p>© ২০২৬ <strong>পাইটু ৪২০ (Paitu 420)</strong> • সর্বস্বত্ব সংরক্ষিত</p>
+        <p style="margin-top: 6px;">
+            <a href="index.html">হোম</a> ·
+            <a href="tools.html">নোটবুক ও ক্যালকুলেটর</a> ·
+            <a href="chat.html">গ্রুপ চ্যাট</a> ·
+            <a href="profile.html">প্রোফাইল</a> ·
+            <a href="admin.html">অ্যাডমিন</a> ·
+            <a href="contact.html">যোগাযোগ</a>
+        </p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
